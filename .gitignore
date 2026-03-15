@@ -1,8 +1,0 @@
-browser_session/
-data/
-output/
-__pycache__/
-*.pyc
-.env
-.DS_Store
-venv/

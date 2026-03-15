@@ -29,10 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can manually login to ChatGPT and save session to file
   3. User can restart system and resume from saved session without re-login
   4. System detects expired sessions and prompts for re-login
-**Plans**: TBD
+**Plans**: 3
 
 Plans:
-- [ ] TBD (to be created during plan-phase)
+- [ ] PLAN-A-foundation-browser-launch (Wave 1)
+- [ ] PLAN-B-session-persistence (Wave 2)
+- [ ] PLAN-C-manual-login-flow (Wave 3)
 
 ### Phase 2: ChatGPT Interaction
 **Goal**: System can send questions to ChatGPT and parse responses
@@ -101,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Browser Automation & Session Management | 0/TBD | Not started | - |
+| 1. Browser Automation & Session Management | 0/3 | Ready to execute | - |
 | 2. ChatGPT Interaction | 0/TBD | Not started | - |
 | 3. Decision Tree Generation | 0/TBD | Not started | - |
 | 4. Orchestration System | 0/TBD | Not started | - |
