@@ -97,13 +97,40 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (待roadmap创建后填充) | | |
+| BROWSER-01 | Phase 1 | Pending |
+| BROWSER-02 | Phase 1 | Pending |
+| BROWSER-03 | Phase 1 | Pending |
+| BROWSER-04 | Phase 1 | Pending |
+| CHAT-01 | Phase 2 | Pending |
+| CHAT-02 | Phase 2 | Pending |
+| CHAT-03 | Phase 2 | Pending |
+| CHAT-04 | Phase 4 | Pending |
+| CHAT-05 | Phase 4 | Pending |
+| TREE-01 | Phase 3 | Pending |
+| TREE-02 | Phase 3 | Pending |
+| TREE-03 | Phase 3 | Pending |
+| TREE-04 | Phase 3 | Pending |
+| TREE-05 | Phase 3 | Pending |
+| ORCH-01 | Phase 4 | Pending |
+| ORCH-02 | Phase 4 | Pending |
+| ORCH-03 | Phase 4 | Pending |
+| ORCH-04 | Phase 4 | Pending |
+| ORCH-05 | Phase 4 | Pending |
+| ORCH-06 | Phase 4 | Pending |
+| POKER-01 | Phase 5 | Pending |
+| POKER-02 | Phase 5 | Pending |
+| POKER-03 | Phase 5 | Pending |
+| POKER-04 | Phase 5 | Pending |
+| POKER-05 | Phase 5 | Pending |
+| POKER-06 | Phase 5 | Pending |
+| POKER-07 | Phase 5 | Pending |
+| POKER-08 | Phase 5 | Pending |
 
 **Coverage:**
-- v1 requirements: 26 total
-- Mapped to phases: 0 (待roadmap创建)
-- Unmapped: 26 ⚠️
+- v1 requirements: 28 total
+- Mapped to phases: 28
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-15*
-*Last updated: 2026-03-15 after initial definition*
+*Last updated: 2026-03-15 after roadmap creation*
