@@ -1,0 +1,55 @@
+{
+  "BTNopen": {
+    "description": "Button open raise range (RFI)",
+    "hands": [
+      "22+", "A2s+", "K2s+", "Q2s+", "J5s+", "T6s+",
+      "96s+", "86s+", "75s+", "65s", "54s",
+      "A2o+", "K5o+", "Q8o+", "J8o+", "T8o+", "98o"
+    ]
+  },
+  "COopen": {
+    "description": "Cutoff open raise range",
+    "hands": [
+      "22+", "A2s+", "K2s+", "Q2s+", "J6s+", "T7s+",
+      "97s+", "87s", "76s",
+      "A2o+", "K7o+", "Q9o+", "J9o+", "T9o"
+    ]
+  },
+  "BBdefend": {
+    "description": "Big blind defend vs BTN open",
+    "hands": [
+      "22+", "A2s+", "K2s+", "Q2s+", "J4s+", "T6s+",
+      "96s+", "86s+", "75s+", "64s+", "54s",
+      "A2o+", "K7o+", "Q9o+", "J9o+", "T9o"
+    ]
+  },
+  "EPopen": {
+    "description": "Early position open raise range",
+    "hands": [
+      "77+", "A9s+", "KTs+", "QTs+", "JTs",
+      "AJo+", "KQo"
+    ]
+  },
+  "MPopen": {
+    "description": "Middle position open raise range",
+    "hands": [
+      "55+", "A5s+", "K9s+", "Q9s+", "J9s+", "T8s+", "98s",
+      "ATo+", "KJo+"
+    ]
+  },
+  "SBopen": {
+    "description": "Small blind open raise range",
+    "hands": [
+      "22+", "A2s+", "K2s+", "Q2s+", "J2s+", "T6s+",
+      "96s+", "86s+", "75s+", "65s", "54s",
+      "A2o+", "K4o+", "Q7o+", "J8o+", "T8o+", "98o"
+    ]
+  },
+  "UTGopen": {
+    "description": "Under the gun open raise range (tightest)",
+    "hands": [
+      "88+", "ATs+", "KQs",
+      "AJo+", "KQo"
+    ]
+  }
+}
