@@ -3,7 +3,7 @@
 Poker Equity Calculator with Heatmap Visualization
 
 This tool calculates equity for all 169 poker hand types against a given opponent range
-and generates an interactive HTML heatmap for visual analysis.
+and generates a PNG heatmap for visual analysis.
 
 Usage:
     python equity_calc.py --range1 BTNopen --range2 BBdefend
@@ -19,12 +19,13 @@ import sys
 
 try:
     from treys import Card, Evaluator, Deck
-    import plotly.graph_objects as go
     import numpy as np
     from tqdm import tqdm
+    import matplotlib.pyplot as plt
+    import matplotlib.colors as mcolors
 except ImportError as e:
     print(f"Error: Missing required package. Please install dependencies:")
-    print("  pip install treys plotly numpy tqdm")
+    print("  pip install treys numpy tqdm matplotlib")
     sys.exit(1)
 
 
@@ -308,7 +309,7 @@ class EquityCalculator:
 
     def generate_heatmap(self, range1: str, range2: str,
                         board: List[str] = [],
-                        output: str = 'equity_heatmap.html',
+                        output: str = 'equity_heatmap.png',
                         parser: Optional[RangeParser] = None):
         """
         Generate equity heatmap for all 169 hand types
@@ -387,17 +388,16 @@ class EquityCalculator:
 
 
 class HeatmapGenerator:
-    """Generate interactive HTML heatmap using Plotly"""
+    """Generate heatmap PNG using Matplotlib"""
 
     RANKS = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2']
 
     def create_and_save(self, equity_data: Dict[str, float],
                        villain_range: str, board: List[str],
                        output: str):
-        """Create heatmap and save to HTML file"""
+        """Create heatmap and save to PNG file"""
         matrix, labels = self._create_matrix(equity_data)
-        fig = self._generate_plotly_figure(matrix, labels, villain_range, board)
-        fig.write_html(output)
+        self._generate_matplotlib_figure(matrix, labels, villain_range, board, output)
 
     def _create_matrix(self, equity_data: Dict[str, float]) -> Tuple[np.ndarray, np.ndarray]:
         """
@@ -436,35 +436,56 @@ class HeatmapGenerator:
 
         return matrix, labels
 
-    def _generate_plotly_figure(self, matrix: np.ndarray, labels: np.ndarray,
-                                villain_range: str, board: List[str]) -> go.Figure:
-        """Generate Plotly heatmap figure"""
+    def _generate_matplotlib_figure(self, matrix: np.ndarray, labels: np.ndarray,
+                                    villain_range: str, board: List[str], output: str):
+        """Generate Matplotlib heatmap figure and save to PNG"""
         board_str = ' '.join(board) if board else 'Preflop'
-        title = f"Equity vs {villain_range}<br>Board: {board_str}"
+        title = f"Equity vs {villain_range}\nBoard: {board_str}"
 
-        fig = go.Figure(data=go.Heatmap(
-            z=matrix,
-            x=self.RANKS,
-            y=self.RANKS,
-            text=labels,
-            texttemplate='%{text}',
-            textfont={"size": 10},
-            colorscale='RdYlBu_r',
-            zmin=0,
-            zmax=100,
-            colorbar=dict(title="Equity %")
-        ))
+        # Create figure
+        fig, ax = plt.subplots(figsize=(12, 10))
 
-        fig.update_layout(
-            title=title,
-            xaxis_title="Second Card",
-            yaxis_title="First Card",
-            width=900,
-            height=900,
-            font=dict(size=12)
-        )
+        # Create heatmap with RdYlBu_r colormap (Red-Yellow-Blue reversed)
+        im = ax.imshow(matrix, cmap='RdYlBu_r', aspect='auto', vmin=0, vmax=100)
 
-        return fig
+        # Set ticks
+        ax.set_xticks(np.arange(len(self.RANKS)))
+        ax.set_yticks(np.arange(len(self.RANKS)))
+        ax.set_xticklabels(self.RANKS)
+        ax.set_yticklabels(self.RANKS)
+
+        # Labels
+        ax.set_xlabel('Second Card', fontsize=12)
+        ax.set_ylabel('First Card', fontsize=12)
+        ax.set_title(title, fontsize=14, pad=20)
+
+        # Add text annotations
+        for i in range(len(self.RANKS)):
+            for j in range(len(self.RANKS)):
+                # Extract hand label and equity from labels array
+                label_text = labels[i][j]
+                if '<br>' in label_text:
+                    hand, equity_str = label_text.split('<br>')
+                else:
+                    hand = label_text
+                    equity_str = f"{matrix[i][j]:.1f}%"
+
+                # Choose text color based on background
+                text_color = 'white' if matrix[i][j] < 50 else 'black'
+                ax.text(j, i, f"{hand}\n{equity_str}",
+                       ha="center", va="center", color=text_color, fontsize=8)
+
+        # Add colorbar
+        cbar = plt.colorbar(im, ax=ax)
+        cbar.set_label('Equity %', rotation=270, labelpad=20)
+
+        # Tight layout
+        plt.tight_layout()
+
+        # Save to file
+        plt.savefig(output, dpi=150, bbox_inches='tight')
+        plt.close()
+        print(f"\n✓ Heatmap saved to: {output}")
 
 
 def parse_board(board_str: str) -> List[str]:
@@ -512,8 +533,8 @@ Examples:
     parser.add_argument('--board', default='', help='Board cards (e.g., "Ah Kh Qh")')
     parser.add_argument('--iterations', type=int, default=10000,
                        help='Monte Carlo iterations (default: 10000)')
-    parser.add_argument('--output', default='equity_heatmap.html',
-                       help='Output HTML file (default: equity_heatmap.html)')
+    parser.add_argument('--output', default='equity_heatmap.png',
+                       help='Output PNG file (default: equity_heatmap.png)')
     parser.add_argument('--list-presets', action='store_true',
                        help='List available preset ranges')
 

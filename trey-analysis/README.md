@@ -1,6 +1,6 @@
 # Poker Equity Calculator with Heatmap Visualization
 
-A tool that calculates equity for all 169 poker hand types against a given opponent range and generates interactive HTML heatmaps for visual analysis.
+A tool that calculates equity for all 169 poker hand types against a given opponent range and generates PNG heatmaps for visual analysis.
 
 ## Features
 
@@ -14,7 +14,7 @@ A tool that calculates equity for all 169 poker hand types against a given oppon
 
 - **Monte Carlo Simulation**: Fast, accurate equity calculation (default 10,000 iterations)
 
-- **Interactive HTML Heatmap**: 13×13 matrix with color-coded equity percentages
+- **PNG Heatmap**: 13×13 matrix with color-coded equity percentages
 
 - **Standard Range Presets**: Includes BTN, CO, MP, EP, UTG, SB open ranges and BB defend
 
@@ -52,7 +52,7 @@ python equity_calc.py --range1 BTNopen --range2 "AA,KK" --board "Ah Kh Qh"
 
 **Custom iterations and output file:**
 ```bash
-python equity_calc.py --range1 "top 20%" --range2 BBdefend --iterations 50000 --output my_heatmap.html
+python equity_calc.py --range1 "top 20%" --range2 BBdefend --iterations 50000 --output my_heatmap.png
 ```
 
 **List available presets:**
@@ -84,7 +84,7 @@ print(f"Equity: {equity:.1f}%")
 calc.generate_heatmap(
     range1="AA,KK,QQ",
     range2="BTNopen",
-    output="my_heatmap.html"
+    output="my_heatmap.png"
 )
 ```
 
@@ -96,7 +96,7 @@ calc.generate_heatmap(
 | `--range2` | Villain's range | Yes | - |
 | `--board` | Board cards (e.g., "Ah Kh Qh") | No | None (preflop) |
 | `--iterations` | Monte Carlo iterations | No | 10000 |
-| `--output` | Output HTML filename | No | equity_heatmap.html |
+| `--output` | Output PNG filename | No | equity_heatmap.png |
 | `--list-presets` | List available preset ranges | No | - |
 
 ## Range Notation
@@ -133,7 +133,7 @@ Board cards use standard notation:
 
 ## Heatmap Interpretation
 
-The generated HTML heatmap shows a 13×13 matrix:
+The generated PNG heatmap shows a 13×13 matrix:
 - **Diagonal**: Pocket pairs (AA, KK, ..., 22)
 - **Upper right**: Suited hands (AKs, AQs, ...)
 - **Lower left**: Offsuit hands (AKo, AQo, ...)
@@ -144,7 +144,7 @@ The generated HTML heatmap shows a 13×13 matrix:
 
 - **Calculation time**: ~15-20 seconds for 169 hands with 10,000 iterations
 - **Accuracy**: 99%+ with default 10,000 iterations
-- **Output size**: ~4-5 MB HTML file (includes all JavaScript)
+- **Output size**: ~300-400 KB PNG file
 
 ## Examples
 
