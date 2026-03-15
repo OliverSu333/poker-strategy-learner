@@ -15,7 +15,8 @@ Launch Playwright browser for ChatGPT access, enable manual user login, and pers
 
 ### Session storage & security
 - Save session data as JSON file in project directory
-- Store cookies only (not full browser state with localStorage/sessionStorage)
+- Store full browser state using Playwright's storageState API (cookies + localStorage + sessionStorage + IndexedDB)
+  - **Technical rationale:** Research shows ChatGPT requires localStorage/IndexedDB for proper session persistence. Cookies-only approach would likely fail.
 - Simple file format for readability and debugging
 
 ### Browser launch behavior
